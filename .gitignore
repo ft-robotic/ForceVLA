@@ -2,6 +2,7 @@
 assets/
 checkpoints/
 data/
+data_lerobot/
 wandb/
 
 # Byte-compiled / optimized / DLL files
