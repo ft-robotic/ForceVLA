@@ -3,7 +3,7 @@ name = "openpi"
 version = "0.1.0"
 description = "Physical Intelligence open source repo"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.12"
 license = { file = "LICENSE" }
 dependencies = [
     "augmax>=0.3.4",
@@ -17,10 +17,12 @@ dependencies = [
     "imageio>=2.36.1",
     "jax[cuda12]==0.5.3",
     "jaxtyping==0.2.36",
+    "lerobot",
     "ml_collections==1.0.0",
     "numpy>=1.22.4,<2.0.0",
     "numpydantic>=1.6.6",
     "opencv-python>=4.10.0.84",
+    "openpi-client",
     "orbax-checkpoint==0.11.13",
     "pillow>=11.0.0",
     "sentencepiece>=0.2.0",
@@ -35,8 +37,8 @@ dependencies = [
     "transformers==4.48.1",
     "rich>=14.0.0",
     "polars>=1.30.0",
+    "robosuite>=1.5.2",
 ]
-
 
 [project.urls]
 Repository = "https://github.com/Physical-Intelligence/openpi"
@@ -51,14 +53,14 @@ dev = [
     "matplotlib>=3.10.0",
     "pynvml>=12.0.0",
 ]
-rlds = [
-    "dlimp",
-    "tensorflow-cpu==2.15.0",
-    "tensorflow-datasets==4.9.9",
-]
 
 [tool.uv]
 override-dependencies = ["ml-dtypes==0.4.1", "tensorstore==0.1.74"]
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+openpi-client = { workspace = true }
+lerobot = { git = "https://github.com/huggingface/lerobot", rev = "0cf864870cf29f4738d3ade893e6fd13fbd7cdb5" }
 
 [tool.uv.workspace]
 members = ["packages/*"]
@@ -69,52 +71,20 @@ target-version = "py311"
 extend-exclude = ["docker", "third_party"]
 
 [tool.ruff.lint]
-# https://docs.astral.sh/ruff/rules/
 select = [
-    "B",
-    "C4",
-    "DTZ",
-    "E4",
-    "E7",
-    "E9",
-    "F",
-    "FBT",
-    "FURB",
-    "I",
-    "ICN",
-    "ISC",
-    "LOG",
-    "N",
-    "PD",
-    "PERF",
-    "PIE",
-    "PLC",
-    "PLE",
-    "PLR1",
-    "PLR5",
-    "PLW",
-    "PT",
-    "PTH",
-    "Q",
-    "RET",
-    "RUF",
-    "SIM",
-    "SLF",
-    "T10",
-    "T20",
-    "UP",
-    "W",
+    "B", "C4", "DTZ", "E4", "E7", "E9", "F", "FBT", "FURB", "I",
+    "ICN", "ISC", "LOG", "N", "PD", "PERF", "PIE", "PLC", "PLE",
+    "PLR1", "PLR5", "PLW", "PT", "PTH", "Q", "RET", "RUF", "SIM",
+    "SLF", "T10", "T20", "UP", "W",
 ]
 ignore = [
-    "F722",   # Conflicts with array typing.
-    "T201",   # We use print statements.
-    "PD008",  # Lots of false positives.
-    "ISC001", # Disabling to support ruff format.
-    "LOG015", # Use logger.info.
+    "F722",
+    "T201",
+    "PD008",
+    "ISC001",
+    "LOG015",
 ]
-unfixable = [
-    "B905", # Fix defaults to strict=False, which is not what we want.
-]
+unfixable = ["B905"]
 
 [tool.ruff.lint.isort]
 force-single-line = true
